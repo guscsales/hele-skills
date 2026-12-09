@@ -45,9 +45,18 @@ A model value is per runtime (`{"claude-code": "sonnet", "cursor": "composer"}`)
 | --- | --- | --- | --- |
 | `maxParallel` | `4` | positive integer | How many background workers stay in flight. Two tasks that share a file still never run together. |
 
+### `agents.effort`
+
+Optional. A map from a role key (the same keys as `agents.models`) to a reasoning effort: `low`, `medium`, `high`, `xhigh` or `max`. When a role has a value, the build passes it on that role's dispatches. A missing key leaves the runtime default, and nothing is set by default. Lower effort makes an engineer faster and can lower code quality: try it on one increment and compare with `/hele-run-report` before keeping it.
+
+```bash
+hele config set agents.effort.backend-cho medium
+hele config unset agents.effort.backend-cho
+```
+
 ### `agents.models`
 
-Use Sonnet by default for engineering and routine review. Lisbon uses `staff-lisbon-run` for routine review and checks, and `staff-lisbon` for planning and dedicated high-risk reviews. Existing project choices take precedence.
+Use Sonnet by default for engineering and routine review. Lisbon uses `staff-lisbon-run` for the final checks and the one review of an increment, and `staff-lisbon` for planning and for that review when the diff touches auth, permissions, payments, PII or migrations with no Jane task. Existing project choices take precedence.
 
 <table>
   <thead>
@@ -67,14 +76,14 @@ Use Sonnet by default for engineering and routine review. Lisbon uses `staff-lis
       <td>opus</td>
       <td>grok</td>
       <td rowspan="11">Any model you want according what the agent accepts, or <code>inherit</code> to use the same from your current prompt.</td>
-      <td>Planning and dedicated high-risk review.</td>
+      <td>Planning, and the increment review when it is high-risk.</td>
     </tr>
     <tr>
       <td>Lisbon, routine review and suite</td>
       <td><code>staff-lisbon-run</code></td>
       <td>sonnet</td>
       <td>composer</td>
-      <td>Routine code review and final build checks.</td>
+      <td>The one increment review and the final build checks.</td>
     </tr>
     <tr>
       <td>Vega (Design)</td>

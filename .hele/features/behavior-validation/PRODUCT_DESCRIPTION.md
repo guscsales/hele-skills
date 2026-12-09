@@ -1,9 +1,9 @@
 ---
 feature: behavior-validation
 doc: PRODUCT_DESCRIPTION
-version: "1.1"
+version: "1.2"
 status: approved
-updated: 2026-11-25
+updated: 2026-12-09
 ---
 
 # Behavior Validation and Human Acceptance
@@ -170,7 +170,7 @@ Execution includes new or changed behavior and affected regressions across featu
 
 ### BR-17 — Reuse evidence only while relevant identity remains valid
 
-Engineering or confirmation results can be reused only while the relevant code, fixtures, dependencies and environment remain unchanged. A reused result retains its original command, output and identity and is labeled reused. A change that invalidates the proof requires a new relevant check; historical green alone is insufficient.
+Engineering or confirmation results can be reused only while the relevant code, fixtures, dependencies and environment remain unchanged. A reused result retains its original command, output and identity and is labeled reused. A change that invalidates the proof requires a new relevant check; historical green alone is insufficient. The final checks of a build are current evidence for QA: QA reads the assertions and does not run again an engineer-owned test that passed there on unchanged code. QA is one run that reviews coverage, writes justified journeys and executes only what lacks current evidence. Before a pull request is opened, checks already passed on the same code are not run again.
 
 ### BR-18 — Make result status follow proof
 
@@ -230,5 +230,6 @@ When the build finishes, Lisbon compares the scenario IDs and assertions the eng
 
 ## Changelog
 
+- v1.2 (2026-12-09) — QA does not repeat the build: final-check evidence is reused, QA is one run, and no check is rerun before the pull request on unchanged code. Rewritten BR-17.
 - v1.1 (2026-11-25) — test-only gaps close inside QA without an approval stop (BR-21, BR-11 and BR-13 rewritten); scenario coverage is checked at the end of the build (BR-22).
 - v1.0 (2026-11-18) — absorbed from the app. Slices: 001-define-acceptance-scenarios (BR-1, BR-2, BR-3, BR-4); 002-guide-human-acceptance (BR-5, BR-6, BR-7, BR-8, BR-9); 003-report-and-resolve-failures (BR-10, BR-11, BR-12, BR-13); 004-select-sufficient-current-proof (BR-14, BR-15, BR-16, BR-17, BR-18, BR-19, BR-20).

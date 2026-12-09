@@ -78,7 +78,7 @@ The menu below is the English contract. Render it in the chat language. The clos
 | 4 | ✏️ Fix something — tell me what's wrong, or what to iterate |
 
 On `1`, `2`, or `3`: the increment is closed. Plan `status: built` if it is not already. Beads epic closed. `index.json` keeps slug, summary, aliases, and doc versions. Do not write a feature status. Do not write `state.json`. Emit **INCREMENT CLOSED**.
-On `1`: then push the branch and open a PR ready for review. `gh pr create` with no `--draft`. Title with no conventional-commit prefix. Body from the repo's PR template. Watch CI. Report the PR link and the CI state.
+On `1`: then push the branch and open a PR ready for review. `gh pr create` with no `--draft`. Title with no conventional-commit prefix. Body from the repo's PR template. Do not run the suite, typecheck or lint again before the push when the code is the code the final checks and QA passed: their evidence stands and CI is the gate. Run only the checks that reach a change made after them. Report the PR link as soon as it exists, then the CI state when it settles.
 On `2`: same close, then push and open a draft. `gh pr create --draft`. Same title and body rules. Report the link.
 On `3`: close and stop. Do not push. Do not open a PR.
 On `4`: if they only picked `4`, ask what is wrong or what they want to iterate. Question table, write nothing, end the turn. If their words already say the change, read `${CLAUDE_PLUGIN_ROOT}/skills/hele/SKILL.md` and run its adjust phase on this same increment. Free text that describes a fix is this option, not option 2.

@@ -47,8 +47,10 @@ Then: create `increments/NNN-<slug>/` if it does not exist. Do not write `state.
 
 Write `increments/NNN-<slug>/DESIGN_SPEC.md` from the template — v1.0 draft, `based_on: PRODUCT_DESCRIPTION v<X.Y>`.
 
+**Design what this increment changes, nothing else.** A screen the increment leaves as it is today is listed in the spec as `unchanged`, with no artboard and no layout. A state that already has a design-system pattern (a standard loading, empty or error treatment) is named in the spec with the component that renders it and gets no artboard of its own. An artboard is drawn only for a screen that is new or visibly changes, and for a state whose layout differs from that pattern. The dispatch prompt names the screens in scope; Vega does not explore or redraw the rest of the product.
+
 For every user-facing flow in the PRD:
-- **Screens** with all applicable states (default / loading / empty / error / success), per selected device.
+- **Screens** that are new or visibly change, with the states whose layout is theirs (default / loading / empty / error / success), per selected device. Every other screen and state of the flow is one line: `unchanged`, or the design-system pattern that covers it.
 - **Components** mapped from DESIGN_SYSTEM.md — reuse first; a component the DS lacks is listed under `NEW:` with the reason (human-visible decision, never silent).
 - Tool branches:
   - **paper** → create the artboards via the Paper tools (one artboard per screen×device, states as variants when actions change), record links/ids in `<artboards>`.
@@ -72,6 +74,7 @@ On `1`: `status: approved` in the spec frontmatter, update `index.json` docs (`d
 
 <rules>
 - Never invent a component the design system already has; never silently create a NEW one.
+- The size of the spec follows the size of the visual change. Unchanged screens and states covered by a design-system pattern are named, never redrawn.
 - Spec covers behavior-visible design only — visual polish debates go to artboards, not the spec.
 - PRD changed since the spec (`based_on` older than PRD version)? Flag STALE, re-spec only the affected screens, bump patch.
 - Files hele writes follow `language.artifacts`. Chat, including table headers and cells, follows `language.chat`. Approval is always explicit.

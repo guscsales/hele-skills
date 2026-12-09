@@ -3714,8 +3714,9 @@ Started by /hele.`
     agent: "Agent Vega",
     artifact: "DESIGN_SPEC.md",
     question: "HOW IT LOOKS",
-    detail: `Agent Vega asks which design tool and devices, then specs every
-screen of the increment. Skipped when no new screens need design or
+    detail: `Agent Vega asks which design tool and devices, then specs the screens
+the increment adds or visibly changes. Unchanged screens and states a
+design-system pattern covers are named, not redrawn. Skipped when no new screens need design or
 designSystem.enabled is false. Approving the spec starts the agent run.
 The execution plan is not a separate sign-off.`
   },
@@ -3725,7 +3726,9 @@ The execution plan is not a separate sign-off.`
     artifact: "EXECUTION_PLAN.md + beads",
     question: "HOW TO BUILD",
     detail: `Agent Lisbon reads the real codebase before planning. Tasks with
-owners and TDD criteria become beads issues. The plan is for the agents.
+owners become beads issues: few, large deliveries, one per owner and
+area unless the plan names a reason to split. Each task carries its
+tests and the files to read first. The plan is for the agents.
 Build starts as soon as it is written. Database tasks bring in Agent
 Hightower. DB_CHANGES.md is human-readable markdown. The same changes
 are written into the plan under ## Database. Her approval is blocking
@@ -3749,11 +3752,16 @@ checks evidence and prepares short human flows.`
     artifact: "code + passing tests",
     question: "THE CONSTRUCTION",
     extras: ["\u25B8 --from-qa \u2192 fixes the QA report"],
-    detail: `One bead per testable delivery. Background engineers use TDD and
-Lisbon can review related changes together, with a verdict per bead.
-Resume the original worker for fix-ups when possible. Migrations require
-approved DB_CHANGES. --from-qa reuses current evidence and waits for
-reviews likely to change the proof before confirming. A failing final
+    detail: `Few, large deliveries, one bead each. Each engineer gets his
+task, its scenarios and the files to read first in the prompt, writes
+code and tests together, and runs only the typecheck and lint that reach
+his files. A dependent delivery starts when the one before it is
+delivered. Nothing is tested or reviewed per delivery. When every
+delivery is in, the final checks (the first run of those tests) and one
+review of the whole diff run in parallel, and failures and findings go
+back in one fix round. Resume the original worker for fix-ups when
+possible. Migrations require approved DB_CHANGES. --from-qa runs the
+final checks and the review once on the fix diff. A failing final
 check the increment does not reach is recorded as pre-existing and does
 not block green. A reached failure nobody can explain stops at the
 Unexplained failure stop before anyone else is called. No comparison
@@ -3768,8 +3776,9 @@ auto-verify.`
     artifact: "coverage evidence + selected E2E + QA_REPORT.md",
     question: "BEHAVIOR PROOF",
     extras: ["\u25B8 --generate-fixes-report \u2192 approve \u2192 --from-qa"],
-    detail: `Checks assertions and current evidence for each behavior. Reuses
-valid build results. A gap needing only test-file changes is closed in
+    detail: `One Wylie run. Checks assertions and current evidence for each
+behavior. Reuses valid build results and never runs again a test the
+final checks passed on the same code. A gap needing only test-file changes is closed in
 the same run with no approval stop; product-code fixes go to engineers. Reuses,
 extends or writes justified E2E and runs affected existing journeys,
 including across features. Shared or uncertain impact broadens the
@@ -3813,8 +3822,8 @@ increment, no plan, no beads. The full path (patch the PRD, stub delta,
 new increment, then plan, build, and auto-verify) runs when the ask names
 an excluded surface (schema or production data, security, shared
 configuration, CI, environment, a new screen, a contract between
-modules) or the engineer escalates; his findings feed the plan. TDD and
-the named agents never shrink. A bugfix on an unchanged rule never stops
+modules) or the engineer escalates; his findings feed the plan. A test
+for every behavior change and the named agents never shrink. A bugfix on an unchanged rule never stops
 to ask, on either path. A failing check the change does not reach is
 recorded as pre-existing, never triaged. A reached failure nobody can
 explain is the Unexplained failure stop: continue as pre-existing, or

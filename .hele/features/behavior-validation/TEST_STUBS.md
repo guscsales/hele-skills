@@ -1,9 +1,9 @@
 ---
 feature: behavior-validation
 doc: TEST_STUBS
-version: "1.1"
-based_on: PRODUCT_DESCRIPTION v1.1
-updated: 2026-11-25
+version: "1.2"
+based_on: PRODUCT_DESCRIPTION v1.2
+updated: 2026-12-09
 ---
 
 # Test Stubs — behavior-validation
@@ -164,11 +164,11 @@ Derived from the approved product description and its changelog slice map before
 **Then** new and changed behavior plus affected cross-feature regressions are selected using mappings, dependencies or traces; shared changes or uncertainty broaden scope rather than relying only on increment tags.
 </stub>
 
-<stub id="TS-023" increment="004" rule="BR-17" kind="integration" status="pending">
+<stub id="TS-023" increment="004" rule="BR-17" kind="integration" status="passing">
 **Title:** Reuse only unchanged relevant evidence
-**Given** a prior engineering or confirmation result is available.
-**When** QA evaluates reuse.
-**Then** unchanged relevant code, fixtures, dependencies and environment permit labeled reuse with original command, output and identity; relevant change requires a new check.
+**Given** a prior engineering or confirmation result is available, including the final checks of the build.
+**When** QA evaluates reuse, or a pull request is about to be opened.
+**Then** unchanged relevant code, fixtures, dependencies and environment permit labeled reuse with original command, output and identity, and a test that passed in the final checks is not run again; relevant change requires a new check.
 </stub>
 
 <stub id="TS-024" increment="004" rule="BR-18" kind="integration" status="pending">
@@ -271,7 +271,7 @@ Technical mapping was added after PRD-first derivation. The inspected existing s
 | TS-020 | integration | Wylie / owning harness engineer | Proposed Claude workflow integration evaluation with recorded tool calls and output artifacts; no existing test path in the inspected suite / Justify end-to-end additions | Assert: the connection and failure missed by smaller tests are named; existing journeys are reused before extension or addition and the claimed connection is not mocked or combined with unrelated journeys. Real runtime decisions and relevant artifacts must be observed; mocked tool output cannot prove external fidelity. | A controlled live workflow must show the decision and resulting artifacts; source-presence assertions cannot detect noncompliant agent behavior. | Proposed targeted fixture evaluation; not in CI. Existing broader CLI smoke follows `.github/workflows/ci.yml`. |
 | TS-021 | integration | Wylie / owning harness engineer | Proposed Claude workflow integration evaluation with recorded tool calls and output artifacts; no existing test path in the inspected suite / Allow sufficient proof without new E2E | Assert: zero new E2E is permitted while selected existing affected journeys still need valid proof. Real runtime decisions and relevant artifacts must be observed; mocked tool output cannot prove external fidelity. | A controlled live workflow must show the decision and resulting artifacts; source-presence assertions cannot detect noncompliant agent behavior. | Proposed targeted fixture evaluation; not in CI. Existing broader CLI smoke follows `.github/workflows/ci.yml`. |
 | TS-022 | integration | Wylie / owning harness engineer | Proposed Claude workflow integration evaluation with recorded tool calls and output artifacts; no existing test path in the inspected suite / Select regressions beyond the increment | Assert: new and changed behavior plus affected cross-feature regressions are selected using mappings, dependencies or traces; shared changes or uncertainty broaden scope rather than relying only on increment tags. Real runtime decisions and relevant artifacts must be observed; mocked tool output cannot prove external fidelity. | A controlled live workflow must show the decision and resulting artifacts; source-presence assertions cannot detect noncompliant agent behavior. | Proposed targeted fixture evaluation; not in CI. Existing broader CLI smoke follows `.github/workflows/ci.yml`. |
-| TS-023 | integration | Wylie / owning harness engineer | Proposed Claude workflow integration evaluation with recorded tool calls and output artifacts; no existing test path in the inspected suite / Reuse only unchanged relevant evidence | Assert: unchanged relevant code, fixtures, dependencies and environment permit labeled reuse with original command, output and identity; relevant change requires a new check. Real runtime decisions and relevant artifacts must be observed; mocked tool output cannot prove external fidelity. | A controlled live workflow must show the decision and resulting artifacts; source-presence assertions cannot detect noncompliant agent behavior. | Proposed targeted fixture evaluation; not in CI. Existing broader CLI smoke follows `.github/workflows/ci.yml`. |
+| TS-023 | passing (contract text) | `cli/test/faster-build.test.js` — unit (contract text) | working tree of v1.11.0 | `cd cli && npm test`, 267/267, exit 0 | Contract text only; no live agent run proves the instruction is followed. |
 | TS-024 | integration | Wylie / owning harness engineer | Proposed Claude workflow integration evaluation with recorded tool calls and output artifacts; no existing test path in the inspected suite / Make statuses reflect actual proof | Assert: only complete current assertions pass; missing proof is pending, obstacles are blocked and failed assertions fail; any required non-pass prevents green and retains an owner. Real runtime decisions and relevant artifacts must be observed; mocked tool output cannot prove external fidelity. | A controlled live workflow must show the decision and resulting artifacts; source-presence assertions cannot detect noncompliant agent behavior. | Proposed targeted fixture evaluation; not in CI. Existing broader CLI smoke follows `.github/workflows/ci.yml`. |
 | TS-025 | integration | Wylie / owning harness engineer | Proposed Claude workflow integration evaluation with recorded tool calls and output artifacts; no existing test path in the inspected suite / Keep CI proposals separate from effective gates | Assert: existing blocking gates stay effective until a replacement and broad-change fallback are validated; mappings identify commands, dependencies, owners, triggers and stages, and deferred coverage has a real trigger and owner. Real runtime decisions and relevant artifacts must be observed; mocked tool output cannot prove external fidelity. | A controlled live workflow must show the decision and resulting artifacts; source-presence assertions cannot detect noncompliant agent behavior. | Proposed targeted fixture evaluation; not in CI. Existing broader CLI smoke follows `.github/workflows/ci.yml`. |
 | TS-026 | integration | Wylie / owning harness engineer | Proposed Claude workflow integration evaluation with recorded tool calls and output artifacts; no existing test path in the inspected suite / Report timing without invented savings | Assert: wall-clock, setup, retries and test duration remain distinct, unknowns stay unknown and parallel test durations do not become additive savings. Real runtime decisions and relevant artifacts must be observed; mocked tool output cannot prove external fidelity. | A controlled live workflow must show the decision and resulting artifacts; source-presence assertions cannot detect noncompliant agent behavior. | Proposed targeted fixture evaluation; not in CI. Existing broader CLI smoke follows `.github/workflows/ci.yml`. |

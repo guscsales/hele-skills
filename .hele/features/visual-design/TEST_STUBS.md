@@ -1,9 +1,9 @@
 ---
 feature: visual-design
 doc: TEST_STUBS
-version: "1.0"
-based_on: PRODUCT_DESCRIPTION v1.0
-updated: 2026-11-18
+version: "1.1"
+based_on: PRODUCT_DESCRIPTION v1.1
+updated: 2026-12-09
 ---
 
 # Test Stubs — visual-design
@@ -45,11 +45,11 @@ Derived from the approved product description and its changelog slice map before
 **Then** both tool and device choices are obtained from the human and recorded without silent defaults.
 </stub>
 
-<stub id="TS-006" increment="001" rule="BR-4" kind="integration" status="pending">
-**Title:** Specify complete screens and states
+<stub id="TS-006" increment="001" rule="BR-4" kind="integration" status="passing">
+**Title:** Specify the screens and states the increment changes
 **Given** the human has selected tools and devices.
 **When** the specification is drafted.
-**Then** every user-facing flow and applicable default, loading, empty, error and success state has decisions, interactions and accessibility requirements; reused components are mapped and necessary new components justified.
+**Then** every new or visibly changed screen has its own states, interactions and accessibility requirements decided; an unchanged screen is listed as unchanged and a state a design-system pattern covers is named with its component, neither redrawn; reused components are mapped and necessary new components justified.
 </stub>
 
 <stub id="TS-007" increment="001" rule="BR-5" kind="integration" status="pending">
@@ -154,7 +154,7 @@ Technical mapping was added after PRD-first derivation. The inspected existing s
 | TS-003 | integration | Vega / Wylie | Proposed Claude workflow integration evaluation with recorded tool calls and output artifacts; no existing test path in the inspected suite / Reuse or refresh design memory | Assert: a missing map is created, a current map is reused and a changed source or reported mismatch refreshes the map. Real runtime decisions and relevant artifacts must be observed; mocked tool output cannot prove external fidelity. | A controlled live workflow must show the decision and resulting artifacts; source-presence assertions cannot detect noncompliant agent behavior. | Proposed targeted fixture evaluation; not in CI. Existing broader CLI smoke follows `.github/workflows/ci.yml`. |
 | TS-004 | integration | Vega / Wylie | Proposed Claude workflow integration evaluation with recorded tool calls and output artifacts; no existing test path in the inspected suite / Handle absent design-system sources | Assert: the human is asked once whether a design system exists and, if none exists, existing application patterns are used and disclosed. Real runtime decisions and relevant artifacts must be observed; mocked tool output cannot prove external fidelity. | A controlled live workflow must show the decision and resulting artifacts; source-presence assertions cannot detect noncompliant agent behavior. | Proposed targeted fixture evaluation; not in CI. Existing broader CLI smoke follows `.github/workflows/ci.yml`. |
 | TS-005 | integration | Vega / Wylie | Proposed Claude workflow integration evaluation with recorded tool calls and output artifacts; no existing test path in the inspected suite / Collect tools and target devices | Assert: both tool and device choices are obtained from the human and recorded without silent defaults. Real runtime decisions and relevant artifacts must be observed; mocked tool output cannot prove external fidelity. | A controlled live workflow must show the decision and resulting artifacts; source-presence assertions cannot detect noncompliant agent behavior. | Proposed targeted fixture evaluation; not in CI. Existing broader CLI smoke follows `.github/workflows/ci.yml`. |
-| TS-006 | integration | Vega / Wylie | Proposed Claude workflow integration evaluation with recorded tool calls and output artifacts; no existing test path in the inspected suite / Specify complete screens and states | Assert: every user-facing flow and applicable default, loading, empty, error and success state has decisions, interactions and accessibility requirements; reused components are mapped and necessary new components justified. Real runtime decisions and relevant artifacts must be observed; mocked tool output cannot prove external fidelity. | A controlled live workflow must show the decision and resulting artifacts; source-presence assertions cannot detect noncompliant agent behavior. | Proposed targeted fixture evaluation; not in CI. Existing broader CLI smoke follows `.github/workflows/ci.yml`. |
+| TS-006 | passing (contract text) | `cli/test/faster-build.test.js` — unit (contract text) | working tree of v1.11.0 | `cd cli && npm test`, 267/267, exit 0 | Contract text only; no live agent run proves the instruction is followed. |
 | TS-007 | integration | Vega / Wylie | Proposed Claude workflow integration evaluation with recorded tool calls and output artifacts; no existing test path in the inspected suite / Preserve design references | Assert: visual tools supply stable screen/device references and actual visual data remains the implementation source; code references supply explicit structure, hierarchy, spacing and responsive layout prose. Real runtime decisions and relevant artifacts must be observed; mocked tool output cannot prove external fidelity. | A controlled live workflow must show the decision and resulting artifacts; source-presence assertions cannot detect noncompliant agent behavior. | Proposed targeted fixture evaluation; not in CI. Existing broader CLI smoke follows `.github/workflows/ci.yml`. |
 | TS-008 | integration | Vega / Wylie | Proposed Claude workflow integration evaluation with recorded tool calls and output artifacts; no existing test path in the inspected suite / Require an explicit design decision | Assert: the specification remains a version 1.0 draft tied to its product version until explicit approval; adjustment and walkthrough do not advance delivery. Real runtime decisions and relevant artifacts must be observed; mocked tool output cannot prove external fidelity. | A controlled live workflow must show the decision and resulting artifacts; source-presence assertions cannot detect noncompliant agent behavior. | Proposed targeted fixture evaluation; not in CI. Existing broader CLI smoke follows `.github/workflows/ci.yml`. |
 | TS-009 | integration | Vega / Wylie | Proposed Claude workflow integration evaluation with recorded tool calls and output artifacts; no existing test path in the inspected suite / Advance approved design | Assert: the specification and registered version become approved and planning begins without another plan-approval stop. Real runtime decisions and relevant artifacts must be observed; mocked tool output cannot prove external fidelity. | A controlled live workflow must show the decision and resulting artifacts; source-presence assertions cannot detect noncompliant agent behavior. | Proposed targeted fixture evaluation; not in CI. Existing broader CLI smoke follows `.github/workflows/ci.yml`. |

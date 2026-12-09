@@ -186,7 +186,7 @@ You talk to Lisbon in the main session. She is the Builder: product manager and 
 
 Agents ask questions during planning phases, the human answers what agents cannot, unblocks the real world, provide the most creative part, and picks the numbered options. You drive the creation, the agents transform in reality.
 
-See [Configuration](.docs/configuration.md) for model defaults. Claude Code uses Sonnet for engineering and routine reviews by default. Dedicated high-risk reviews use Lisbon's planning model.
+See [Configuration](.docs/configuration.md) for model defaults. Claude Code uses Sonnet for engineering and the increment review by default. A high-risk increment review uses Lisbon's planning model.
 
 How much of each report appears in chat follows the `output` setting (`compact` by default; `hele config set output.preset detailed` for full tables). Failures, gaps, questions and decisions always show. See [Configuration](.docs/configuration.md#output).
 

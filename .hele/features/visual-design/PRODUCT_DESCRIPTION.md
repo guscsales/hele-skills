@@ -1,9 +1,9 @@
 ---
 feature: visual-design
 doc: PRODUCT_DESCRIPTION
-version: "1.0"
+version: "1.1"
 status: approved
-updated: 2026-11-18
+updated: 2026-12-09
 ---
 
 # Design Specifications and Artboard Implementation
@@ -88,9 +88,9 @@ When configured design-system sources exist and their map is missing, design wor
 
 Before designing, collect both the design tool and target devices from the human. Supported choices include Paper, Figma, another named tool, or code references, and mobile, desktop and tablet devices. The specification records both answers. Neither choice is silently assumed.
 
-### BR-4 — Cover the product's screens and states
+### BR-4 — Cover the screens and states the increment changes
 
-The specification covers every user-facing flow of the approved product description and the applicable default, loading, empty, error and success states on the selected devices. It records components, interactions and accessibility requirements. Existing components are mapped to the design; a new component is identified with an explanation of why existing components do not suffice. Required sections contain actual decisions rather than empty placeholders.
+The specification covers the user-facing flows of the approved product description on the selected devices, in proportion to the visual change. A screen that is new or visibly changes is designed, with the default, loading, empty, error and success states whose layout is its own. A screen the increment leaves as it is today is listed as unchanged, and a state an existing design-system pattern already covers is named with its component; neither is redrawn. The specification records components, interactions and accessibility requirements. Existing components are mapped to the design; a new component is identified with an explanation of why existing components do not suffice. Required sections contain actual decisions rather than empty placeholders.
 
 ### BR-5 — Preserve the visual source
 
@@ -172,3 +172,4 @@ The implementer owns behavior-level tests for changed product behavior and repor
 ## Changelog
 
 - v1.0 (2026-11-18) — absorbed from the app. Slices: 001-specify-screens (BR-1, BR-2, BR-3, BR-4, BR-5, BR-6, BR-7); 002-implement-paper-artboards (BR-8, BR-9, BR-10, BR-11, BR-12, BR-13, BR-14, BR-15).
+- v1.1 (2026-12-09) — design in proportion to the visual change: unchanged screens and states a design-system pattern covers are named, not redrawn. Rewritten BR-4.

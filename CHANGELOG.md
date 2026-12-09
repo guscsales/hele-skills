@@ -2,6 +2,23 @@
 
 Every released version, newest first. Each entry lists the commits that shipped in it.
 
+## v1.11.0 — 2026-12-09
+
+Measured on a real 18-task build: 85 to 90% of each task was the model working, about a minute was tests running, 23 reviews and rechecks took 78 minutes, and each dependent task waited for the review of the one before it. This release removes that repetition on the full path. The direct path and the Tweak lane are unchanged.
+
+- feat: few, large deliveries. The plan has one task per owner and area by default and names the reason for every extra task (parallel non-overlapping files, an order between owners, a migration waiting on the DB approval, a security surface). No docs-only task.
+- feat: the dispatch is the context pack. The engineer's prompt carries his task, its scenarios, the rules it implements and the files to read first (new `<context>` field of a plan task). He does not open the plan, the stubs or the PRD to find his work.
+- feat: code and tests together, proof once. On the full path an engineer runs only the typecheck and lint that reach his files; the suite, shared-environment integration, contract tests and E2E run once, in the final checks. A failing test first is the engineer's choice, no longer the contract. TDD stays on the direct path.
+- feat: no review per delivery. A dependent delivery starts when the one before it is delivered. One review reads the whole increment diff, in parallel with the final checks. A security surface is reviewed by Jane when the plan staffs her, otherwise by Lisbon's planning model; never both.
+- feat: one fix round. Every reached failure and review finding goes to its engineer in one message, and one rerun confirms fixes and findings together. No recheck agent per finding.
+- feat: QA does not repeat the build. Wylie gets the final-check evidence in his prompt, reads the assertions and never runs again a test that passed there on unchanged code. QA is one Wylie run. `--from-qa` runs the final checks and the review once on the fix diff.
+- feat: no checks are rerun before a PR when the code is the code the final checks and QA passed.
+- feat: design follows the size of the visual change. Unchanged screens and states a design-system pattern covers are named in the spec, not redrawn.
+- feat: a stale worker is named. A worker with no report 30 minutes after its dispatch is reported on the next turn, with keep waiting, stop or dispatch again. Re-run `/hele-init` to refresh the session rule.
+- feat: fewer workers before the build. One specialist per investigation; corrections at the approval stop are one stub delta by the same Wylie, not one worker per PRD patch. Hightower is dispatched only for a delivery that contains a migration, backfill or seed.
+- feat: `agents.effort` (optional, unset by default) sets the reasoning effort of a role's dispatches.
+- chore: guided-delivery PRD v1.4 (BR-4, BR-7, BR-8, BR-10 rewritten), behavior-validation PRD v1.2 (BR-17), visual-design PRD v1.1 (BR-4). The flow diagram is unchanged. Contract-text tests only: no build has been timed on this version yet.
+
 ## v1.10.0 — 2026-11-26
 
 - feat: fewer question rounds. Before the pack, a background read-only specialist (the owning engineer, or Wylie's coverage scan) reads the code behind the rules a change touches and the existing proof, for Fast, Bugfix, a correction and an update to an existing PRD. The pack is built from its report, so doubts that scenario derivation would later have surfaced are in the first pack. No dispatch when the PRD and your words already settle everything. Lisbon still never reads the code in the main session.

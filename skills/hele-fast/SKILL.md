@@ -22,7 +22,7 @@ When `/hele` is conducting, this skill is a phase of that session. Do not ask th
 Each dispatch follows `open-channel.md`: spawn background, Dispatch announcement at the effective output, **END THE TURN**.
 
 <philosophy>
-Fast and Bugfix are proportional process, not skipped process. The direct path (`${CLAUDE_PLUGIN_ROOT}/templates/direct-path.md`) is the default: one owning engineer, the smallest failing test, only the checks that reach the changed files, no increment, no plan, no beads. The full spine below applies only when the ask itself names an excluded surface or the engineer finds one and escalates. What never shrinks is TDD, the named agents, and the gates for schema and security. Beads and the increment belong to the full path.
+Fast and Bugfix are proportional process, not skipped process. The direct path (`${CLAUDE_PLUGIN_ROOT}/templates/direct-path.md`) is the default: one owning engineer, the smallest failing test, only the checks that reach the changed files, no increment, no plan, no beads. The full spine below applies only when the ask itself names an excluded surface or the engineer finds one and escalates. What never shrinks is a test for every behavior change, the named agents, and the gates for schema and security. On the direct path the failing test comes first; on the full path tests are written with the code and run once, in the final checks. Beads and the increment belong to the full path.
 </philosophy>
 
 <phase name="1-triage">
