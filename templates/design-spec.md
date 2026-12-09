@@ -20,6 +20,9 @@ RULES FOR THIS DOCUMENT
 - tool = code-reference → <layout> is filled instead: the layout written
   out in text (an EXECUTION_PLAN for frontend layout only), and Van Pelt
   implements from it plus the design-system map.
+- Design what the increment changes. A screen it leaves alone is one
+  line (unchanged); a state a design-system pattern covers is named with
+  its component. Neither gets an artboard or a layout.
 - v1 scope: spec only. Vega does not do design QA after implementation.
 -->
 
@@ -37,7 +40,7 @@ Which design-system principles, tokens, and patterns govern this work (cite .hel
 <screens>
   <screen id="S1" name="<screen name>">
     <purpose>...</purpose>
-    <states>default | loading | empty | error | success</states>
+    <states>default | loading | empty | error | success — only the states whose layout is this screen's own; a state a DS pattern covers is named with its component</states>
     <devices>mobile, desktop</devices>
     <artboards>
     <!-- tool = paper/figma -->
@@ -49,6 +52,7 @@ Which design-system principles, tokens, and patterns govern this work (cite .hel
          which component goes where, responsive behavior per device -->
     </layout>
   </screen>
+  <screen id="S2" name="<existing screen in the flow>" change="unchanged" />
 </screens>
 
 <interactions>

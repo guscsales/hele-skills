@@ -45,11 +45,16 @@
         "small change takes too long",
         "caminho direto",
         "correção pequena",
-        "mudança simples demora"
+        "mudança simples demora",
+        "slow build",
+        "build too slow",
+        "review per task",
+        "build lento",
+        "teste por tarefa"
       ],
       "docs": {
-        "prd": "1.3",
-        "stubs": "1.3",
+        "prd": "1.4",
+        "stubs": "1.4",
         "plan": "1.0"
       }
     },
@@ -64,8 +69,8 @@
         "desenho de telas"
       ],
       "docs": {
-        "prd": "1.0",
-        "stubs": "1.0",
+        "prd": "1.1",
+        "stubs": "1.1",
         "plan": "1.0"
       }
     },
@@ -86,8 +91,8 @@
         "falha pré-existente"
       ],
       "docs": {
-        "prd": "1.1",
-        "stubs": "1.1",
+        "prd": "1.2",
+        "stubs": "1.2",
         "plan": "1.0"
       }
     },

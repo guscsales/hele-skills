@@ -18,7 +18,13 @@ RULES FOR THIS DOCUMENT
   DB_CHANGES approval is still open.
 - Written for an agent with ZERO memory: name real files, real patterns,
   real constraints. "Improve the service" is not a plan.
-- Every testable delivery maps to one bead in the increment epic.
+- Few, large deliveries: one task per owner and area by default. Split only
+  for parallel non-overlapping files, an order between owners, a migration
+  waiting on DB approval, or a security surface. Each task maps to one bead
+  in the increment epic. No docs-only task.
+- A task block is pasted whole into the engineer's prompt. It must stand
+  alone: <context> names the files he reads first, so he does not search.
+- Tests are written with the code and run once, in the build's final checks.
 - based_on MUST point at the PRD version this plan was written against.
   If the PRD moved, reconcile the plan before building.
 - When this increment changes schema, indexes, backfills, or production
@@ -78,13 +84,15 @@ rule: plan/DESIGN_SPEC prose = behavior and structure; pixels from Figma MCP. Sc
   <task id="T1" agent="cho" beads="">
     <description>...</description>
     <files>paths this task touches</files>
-    <tests>TDD — TS IDs, level, assertions and real/mocked boundaries, test paths, targeted command and result evidence required</tests>
+    <tests>TS IDs, level, assertions and real/mocked boundaries, test paths, and the command the final checks run. Written with the code, run once at the end of the build</tests>
+    <context>files to read first, each with a path and why: test helpers, shared modules, the closest existing example to copy</context>
     <depends-on></depends-on>
   </task>
   <task id="T2" agent="van-pelt" beads="">
     <description><paper-to-code> file <id> · page <page> · artboards mobile:<id> desktop:<id> — ...</description>
     <files>...</files>
     <tests>...</tests>
+    <context>...</context>
     <depends-on>T1</depends-on>
   </task>
 </tasks>

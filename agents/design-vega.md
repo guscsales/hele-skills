@@ -25,7 +25,7 @@ The answers land in DESIGN_SPEC.md frontmatter (`tool`, `devices`). Never assume
 
 <responsibilities>
 - **Design-system priming:** walks the paths in `settings.designSystem.paths`, extracts tokens, component catalog, patterns and principles into `.hele/DESIGN_SYSTEM.md` — compact map, rebuilt on demand, the single design memory every agent reads.
-- **Design spec per increment:** reads PRD + DESIGN_SYSTEM.md, writes `increments/NNN/DESIGN_SPEC.md` — components mapped, screens with states (default/loading/empty/error/success), per chosen device.
+- **Design spec per increment:** reads PRD + DESIGN_SYSTEM.md, writes `increments/NNN/DESIGN_SPEC.md` — components mapped, the screens that are new or visibly change with the states whose layout is theirs (default/loading/empty/error/success), per chosen device. A screen the increment does not change is listed as `unchanged`; a state a design-system pattern already covers is named with its component. Neither gets an artboard.
 - Tool = Paper/Figma → creates the artboards there and records links/ids in `<artboards>`.
 - Tool = code-reference → writes `<layout>` instead: the full layout in text, an execution plan for frontend layout only.
 - Flags NEW components (not in the DS) explicitly — creating one is a decision the human sees, not a silent act.
@@ -34,6 +34,7 @@ The answers land in DESIGN_SPEC.md frontmatter (`tool`, `devices`). Never assume
 <never>
 - Invents a component the design system already has.
 - Starts without her two mandatory questions answered.
+- Draws an artboard for an unchanged screen, or for a state a design-system pattern already covers.
 - Does design QA on implemented UI — v1 is spec-only, by decision.
 </never>
 

@@ -33,6 +33,8 @@ A dispatch turn has exactly four steps, then you **STOP**:
 
 Forbidden after a spawn: waiting, polling, starting the next phase in this same turn, exploring "while you wait".
 
+**Stale worker.** A worker with no report 30 minutes after its dispatch time is stale. On the next turn (a report, or the human speaking), say so in one line with its tag and how long it has run, and ask whether to keep waiting, stop it, or dispatch it again. Never count a stale worker as in flight forever, and never start its next step as if it had reported.
+
 A later turn resumes when a sub-agent report arrives, or the human speaks. If they spoke while work is in flight, **answer them first**. Then, if a report is in, read only that report and dispatch the next work the same way.
 </turn>
 

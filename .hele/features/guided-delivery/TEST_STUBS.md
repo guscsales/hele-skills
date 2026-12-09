@@ -1,9 +1,9 @@
 ---
 feature: guided-delivery
 doc: TEST_STUBS
-version: "1.3"
-based_on: PRODUCT_DESCRIPTION v1.3
-updated: 2026-11-26
+version: "1.4"
+based_on: PRODUCT_DESCRIPTION v1.4
+updated: 2026-12-09
 ---
 
 # Test Stubs — guided-delivery
@@ -13,6 +13,8 @@ Derived from the approved v1.0 product description and its changelog slice map b
 v1.2 (2026-11-25, PRD v1.2, project-memory increment 007-configure-chat-output): rewrites TS-032 in place for the rewritten BR-18 and adds TS-065 and TS-066 for how much of the approval report appears inline under the effective chat output. The presentation levels themselves are specified in project-memory TEST_STUBS (TS-022–TS-059).
 
 v1.3 (2026-11-26, PRD v1.3, direct path, no increment; new stubs carry `increment="direct"`): rewrites TS-030, TS-032 and TS-065 in place for the rewritten BR-18 (one pack; the smaller later pack moves to TS-074 and narrows to doubts without a safe recommendation; decisions taken without a question are always part of the approval report). Adds TS-067–TS-074: investigation of the code and proof behind touched rules before the first pack, only human-owned questions, decisions taken without a question and where the human changes them, and late doubts applied or packed. Also rewrites TS-047 in place for the last sentence of BR-2 (the pack stops delivery unless the doubt is found later and a safe recommendation exists; that case follows TS-073). Nothing retired. Derived from the PRD only; no execution plan was read.
+
+v1.4 (2026-12-09, PRD v1.4, direct path, no increment): rewrites TS-005, TS-010, TS-011, TS-012, TS-013 and TS-015 in place for the rewritten BR-4, BR-7, BR-8 and BR-10 and adds TS-075–TS-080 (few large deliveries, one test and review pass, one fix round, stale worker, batched corrections, one investigator).
 
 <stub id="TS-001" increment="001" rule="BR-1" kind="integration" status="pending">
 **Title:** Create one current capability contract
@@ -46,7 +48,7 @@ v1.3 (2026-11-26, PRD v1.3, direct path, no increment; new stubs carry `incremen
 **Title:** Move from approval directly into prepared delivery
 **Given** applicable product and design approvals exist for work on the full path.
 **When** delivery is prepared.
-**Then** the actual project, document versions, owners, dependencies and proof expectations inform the work; stale scenarios are reconciled and each actionable task is tracked, without another plan approval.
+**Then** the actual project, document versions, owners, dependencies and proof expectations inform the work; stale scenarios are reconciled and each delivery task is tracked, without another plan approval.
 </stub>
 
 <stub id="TS-006" increment="001" rule="BR-5" kind="integration" status="pending">
@@ -77,32 +79,32 @@ v1.3 (2026-11-26, PRD v1.3, direct path, no increment; new stubs carry `incremen
 **Then** the contradiction stays explicit and the Codex adaptation is not presented as native shipped support.
 </stub>
 
-<stub id="TS-010" increment="001" rule="BR-7" kind="integration" status="pending">
+<stub id="TS-010" increment="001" rule="BR-7" kind="integration" status="passing">
 **Title:** Run only ready non-overlapping work
 **Given** some tasks depend on others or share declared files.
 **When** background work is dispatched.
-**Then** dependencies finish before dependent work starts, overlapping work does not run together and the configured worker limit is respected.
+**Then** a dependent task starts as soon as its dependencies are delivered (written and type-clean), without waiting for a review or a test run; overlapping work does not run together and the configured worker limit is respected.
 </stub>
 
-<stub id="TS-011" increment="001" rule="BR-7" kind="integration" status="pending">
-**Title:** Keep independent work moving during review
-**Given** one worker completes while independent work remains.
-**When** Lisbon reviews the completion.
-**Then** independent ready work continues; unexpectedly touched files are reported rather than silently enlarging ownership.
+<stub id="TS-011" increment="001" rule="BR-7" kind="integration" status="passing">
+**Title:** Hand the engineer his work in the dispatch
+**Given** a delivery task is ready.
+**When** its engineer is dispatched.
+**Then** he receives the task, its acceptance scenarios, the rules it implements and the files to read first, and does not search the plan or the product description for his work; unexpectedly touched files are reported rather than silently enlarging ownership.
 </stub>
 
-<stub id="TS-012" increment="001" rule="BR-8" kind="integration" status="pending">
-**Title:** Require current targeted engineering proof
-**Given** a behavior task is ready to implement.
-**When** an engineer begins and completes it.
-**Then** targeted failing proof precedes implementation and completion names covered behaviors, commands, results, relevant revision and environment; old or unexecuted expectations do not count as passing.
+<stub id="TS-012" increment="001" rule="BR-8" kind="integration" status="passing">
+**Title:** Write code and tests together and prove at the end
+**Given** a full-path delivery task is being built.
+**When** its engineer works on it and reports.
+**Then** he writes the code and its tests in the same pass, runs only the type and lint checks that reach his files, runs no suite, shared-environment integration test, contract test or end-to-end journey inside the task, and reports covered behaviors, tests written, changed files and relevant revision; old or unexecuted expectations do not count as passing.
 </stub>
 
 <stub id="TS-013" increment="001" rule="BR-8" kind="integration" status="passing">
 **Title:** Broaden verification when warranted without blocking on unreached failures
 **Given** a change affects shared setup or its impact is uncertain, or a check fails that the change does not reach.
 **When** final engineering checks are selected and run.
-**Then** affected tests and applicable type/lint checks run, broader checks run for shared configuration, dependencies, helpers or schema, expensive verification stays constrained by the task contract, and a failing check the change does not reach is recorded as pre-existing instead of blocking those checks.
+**Then** affected tests and applicable type/lint checks run once over the whole increment, broader checks run for shared configuration, dependencies, helpers or schema, and a failing check the change does not reach is recorded as pre-existing instead of blocking those checks.
 </stub>
 
 <stub id="TS-014" increment="001" rule="BR-9" kind="integration" status="passing">
@@ -112,11 +114,11 @@ v1.3 (2026-11-26, PRD v1.3, direct path, no increment; new stubs carry `incremen
 **Then** only required current passing engineering evidence permits closing its work and marking the plan built; independent QA begins without another approval and built does not mean QA or human acceptance.
 </stub>
 
-<stub id="TS-015" increment="001" rule="BR-10" kind="integration" status="pending">
+<stub id="TS-015" increment="001" rule="BR-10" kind="integration" status="passing">
 **Title:** Repair approved findings without changing their meaning silently
 **Given** QA identifies actionable findings in the active increment.
 **When** approved fixes are processed.
-**Then** work stays in that increment; product-meaning changes return to definition, valid confirmations may be reused, changed code invalidates affected proof and the refreshed report retains unresolved gaps.
+**Then** work stays in that increment and each owner receives his findings in one message; product-meaning changes return to definition, the final checks and the one review run once on the fix diff, valid confirmations may be reused, changed code invalidates affected proof and the refreshed report retains unresolved gaps.
 </stub>
 
 <stub id="TS-016" increment="002" rule="BR-11" kind="integration" status="pending">
@@ -532,6 +534,48 @@ v1.3 (2026-11-26, PRD v1.3, direct path, no increment; new stubs carry `incremen
 **Then** a new pack holds only the doubts without a safe recommendation, questions already answered are not asked again, and the affected rule is not written until the human answers.
 </stub>
 
+<stub id="TS-075" increment="direct" rule="BR-4" kind="unit" status="passing">
+**Title:** Plan few, large deliveries
+**Given** an approved increment is planned on the full path.
+**When** the plan is written.
+**Then** there is one task per owner and area by default, each extra task has a named reason (parallel non-overlapping files, an order between owners, a migration waiting on the database decision, a security surface), documentation is part of the task that makes the change, and every task names its tests and the files to read first.
+</stub>
+
+<stub id="TS-076" increment="direct" rule="BR-8" kind="unit" status="passing">
+**Title:** Test and review the increment once
+**Given** every delivery of the increment is in.
+**When** engineering proof is gathered.
+**Then** the final checks and one independent review of the whole diff run in parallel; no single delivery is reviewed or tested on its own, and a change to a security surface is reviewed by Jane when staffed, otherwise by the planning model.
+</stub>
+
+<stub id="TS-077" increment="direct" rule="BR-8" kind="unit" status="passing">
+**Title:** Send failures and findings in one fix round
+**Given** the final checks or the review report reached failures or findings.
+**When** they are routed.
+**Then** each owning engineer receives all of his in one message, and one rerun confirms the fixes and the findings together, with no separate recheck per finding or delivery.
+</stub>
+
+<stub id="TS-078" increment="direct" rule="BR-7" kind="unit" status="passing">
+**Title:** Name a stale worker
+**Given** a background worker has not reported 30 minutes after its dispatch.
+**When** the next turn happens.
+**Then** the human is told which worker and for how long, and chooses to keep waiting, stop it or dispatch it again; its next step is not started as if it had reported.
+</stub>
+
+<stub id="TS-079" increment="direct" rule="BR-2" kind="unit" status="passing">
+**Title:** Batch corrections at the approval stop
+**Given** the human corrects the product description at the approval stop.
+**When** scenarios are updated.
+**Then** one scenario update covers the whole message of corrections, by the same scenario author while he can be resumed, never one new worker per patch.
+</stub>
+
+<stub id="TS-080" increment="direct" rule="BR-18" kind="unit" status="passing">
+**Title:** Investigate with one specialist
+**Given** an investigation of existing code is needed before questions.
+**When** it is dispatched.
+**Then** one specialist reads the code; a second runs beside it only when the two read separate code.
+</stub>
+
 ## Coverage
 
 Existing tests were inspected only after all Given/When/Then bodies were written. Each proposed runtime integration replay connects the real Claude Code skill selection, background workers and durable project/task records in an isolated repository. A text/help check cannot detect an agent bypassing a gate or corrupting resumed state. No existing runtime journey or suitable workflow runner was found among the four CLI test files; reuse their primitive assertions, then add a grouped runtime replay only in separately authorized validation work. No API/browser E2E is selected for this terminal/chat product. All proposed assertions below remain missing.
@@ -595,9 +639,13 @@ v1.3 delta (PRD v1.3, direct path): existing tests were inspected after the TS-0
 | TS-073, TS-074 | unit (contract text) | Owning engineer of `skills/hele-feature/SKILL.md` (Late questions), the Late questions paragraph of `templates/chat-reports.md`, `skills/hele-fast/SKILL.md` and the doubt handling of `templates/direct-path.md` and `skills/hele-build/SKILL.md`; Wylie (coverage) | `cli/test/chat-output-delivery.test.js` — TS-032 block, `Late doubts … smaller pack` (rewritten); `cli/test/question-filter.test.js` — describe "BR-18: a late doubt rides on the approval stop when it has a safe recommendation" (4 tests: old late-question wording gone; Late doubts line in the Question pack and Feature skill; Wylie returns it as a decision; the direct-path engineer). Weak: the engineer test slices from the first `<worker>` in `templates/direct-path.md`, which is the backticked mention on line 25, so conductor line 33 satisfies it; the conductor spine late-doubt sentence of `skills/hele/SKILL.md` is not asserted. | Assert: a doubt found while writing, during scenario derivation or during build is applied when a safe recommendation exists and marked decided by Lisbon in the approval report or the direct close; a new, smaller pack only when no safe recommendation exists, holding only those doubts; the rule waits for the answer in that case; the old unconditional "uses the same pack" wording is gone. Reads shipped markdown; no model runs. | The current assertion pins v1.2 behavior and would keep the superseded sentence alive; this row replaces it. | Existing `npm test` job, every PR. |
 | TS-030, TS-032, TS-065, TS-067–TS-074 | integration (runtime replay) | Lisbon (runtime behavior), Wylie (coverage), Rigsby (runner) | Proposed runtime replay — guided-delivery BR-18 v1.3 question rounds (no test file and no runner exist) | Seed a disposable repo with a Fast request that touches an existing rule whose code and existing test disagree with the human's ask, plus an engineering default, a bookkeeping point, a point answered earlier in the session and a point an existing rule states. Assert: one pack holding the code/proof disagreement and the human-owned choice only; the other four listed as decided without a question; the approval report shows them under `compact` and `detailed`; changing one at the stop patches PRD and stubs before approval; inject a scenario-derivation doubt with a safe recommendation (applied, marked) and one without (smaller pack, rule waits). Repeat on the direct path for the close (TS-072). Real Claude runtime; operator answers recorded, not mocked. | Only a session shows how many question rounds the human actually sees and whether a doubt was classified correctly; contract text cannot. | Not scheduled; a prepared human walk at QA is the closest real evidence. |
 
+v1.4 delta (PRD v1.4, direct path, 2026-12-09): the only proof this repository can run is a contract-text check. TS-010, TS-011, TS-012, TS-015 and TS-075–TS-080 map to `cli/test/faster-build.test.js` (unit, contract text; owner: the engineer of `skills/hele-build/SKILL.md`, `skills/hele-plan/SKILL.md`, `templates/execution-plan.md`, `templates/open-channel.md`, `skills/hele/SKILL.md` and `skills/hele-feature/SKILL.md`). TS-005 and TS-013 keep `cli/test/direct-path-build.test.js`. No runtime replay exists: whether a model follows these instructions, and how much time they save, is unproven.
+
 ## Evidence
 
 `cd cli && npm test` reused once: exit 0, 27/27 passing, no failures/skips or retries; 0.602 s wall-clock including pretest/startup. macOS 26.5.2 arm64, Node v22.22.2, npm 10.9.7. Source revision `7e0b5f9cd09e5a901c724de630e0019c7b64646c` with documentation-only absorption in progress. [Execution identity and hashes](../../reports/absorb-cli-execution.md); [raw result](../../reports/absorb-cli-tests.tap). No suite was rerun for this feature.
+
+v1.4 (2026-12-09, PRD v1.4): TS-005 and TS-013 were rewritten without losing their assertions in `cli/test/direct-path-build.test.js`. TS-010, TS-011, TS-012 and TS-015 were rewritten and TS-075–TS-080 added; their statuses below the stub bodies are the result of `cli/test/faster-build.test.js` on the working tree of this change. Contract text only; no live run measured the build time.
 
 v1.1 (increment 006, QA run 1, 2026-11-24): TS-039–TS-064 and the rewritten TS-003, TS-005, TS-013, TS-014, TS-019–TS-022 were assessed against `cli/test/direct-path.test.js`, `direct-path-routing.test.js`, `direct-path-build.test.js` and `direct-path-reports.test.js`. `cd cli && npm test` rerun once: exit 0, 101/101, macOS, Node v24.21.0. Bead `hele-skills-7qu.6` final checks reused. Mutation probes showed which clauses no assertion pins. 20 passing and 14 pending, all at contract-text level; no runtime replay ran. Details in [QA_REPORT](increments/006-deliver-small-changes-directly/QA_REPORT.md). QA run 2 (2026-11-25), after the approved coverage fixes (test files only): `npm test` 129/129, and Wylie's own deletion probes killed every routed clause. 33 passing and 1 pending (TS-005: stale-scenario reconciliation and plan inputs unpinned), all at contract-text level. QA run 3 (2026-11-25): TS-005 pinned; `npm test` 131/131; 34 of 34 passing at contract-text level, so the report is green at that level. Runtime replay not run; human flows not executed.
 
